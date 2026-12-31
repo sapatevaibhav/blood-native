@@ -665,6 +665,16 @@ test "a new person is sent" {
 }
 ```
 
+### A backend for your app
+
+Blood Native does not depend on any server framework. For a working example with Blood on both sides, see the [Blust notes integration](https://github.com/amragaey/blust/tree/main/integrations/blood-native): a small optional API in `examples/notes/main.blood` (using `blust.cors.guard` for the browser preview at `http://localhost:4800`) paired with a Blood Native app in `app/src/main.blood`.
+
+The app sets the server address in the `API` constant at the top of `app/src/main.blood` (`"http://127.0.0.1:3000/notes"`).
+
+`localhost` and `127.0.0.1` work in the browser preview because the browser runs on the same computer as the server. On a physical phone, `localhost` and `127.0.0.1` point to the phone itself, so requests cannot reach your computer. To reach a local server from a phone, set `API` to your computer's local network address (such as `http://192.168.1.5:3000/notes`) and have the Blust server call `listen_all` instead of `listen`. Only do that on a network you trust, because the example API has no login.
+
+The Blust integration notes that it was tested in the browser preview on macOS only, not on a phone, simulator, or Expo.
+
 A link can open your app. `blood-native new` gives every app its own word for that, the `scheme` in `app.json`, so `people://person/1` belongs to the app with the scheme `people`. `v.on_link` sends one message for the link that started the app, and one for each link that comes while it is open. Draw it outside of the screens, because a link that comes while nothing listens is lost. A screen is open because you draw it, so the message only has to change the state:
 
 ```blood
